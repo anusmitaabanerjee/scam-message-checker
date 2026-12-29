@@ -1,20 +1,43 @@
-# Scam Message Checker
+# 🛡️ Scam Message Checker
+
+Spot the trap before you tap. Paste a suspicious SMS or WhatsApp message and see its risk level and why.
+
+## Features
+- Low, Medium or High risk rating with suspicious words highlighted
+- Checks for shortened, disguised and imitation links
+- AI rating, explanation and voice readout in English, Bengali or Hindi
+- Screenshot upload
+- "Spot the scam" quiz and a WhatsApp warning button
+
+## How it works
+Word and link rules give a risk level. If an API key is set, Gemini also rates the message, and the higher rating is shown.
+
+## Tech stack
+Python, Streamlit, Google Gemini API, gTTS
 
 ## Run it
-1. `pip install -r requirements.txt`
-2. Optional, for AI explanations: set your API key (free tier, from Google AI Studio)
-   - Windows PowerShell: `$env:GEMINI_API_KEY="your-key"`
-   - Mac/Linux: `export GEMINI_API_KEY="your-key"`
-3. `streamlit run app.py`
+```
+git clone https://github.com/anusmitaabanerjee/scam-message-checker.git
+cd scam-message-checker
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+Python 3.13 is recommended.
 
-Never put the key in the code or on GitHub.
+For AI features, create `.streamlit/secrets.toml` with your own key from Google AI Studio:
+```
+GEMINI_API_KEY = "your-key"
+```
+Never commit this file. Without a key, the rule checks and quiz still work.
 
-## Files
-- `rules.py`: warning patterns and scoring
-- `ai.py`: AI explanation
-- `app.py`: the web page
+## Testing
+`python test_accuracy.py` checks the rules (not the AI) against `messages.csv`. On the initial set of 20 examples they got 16 right. This is too small to show real-world accuracy.
 
-The language menu changes the AI explanation and voice; the rest of the page is in English.
+## Limitations
+- It can miss scams and flag genuine messages. "Low" does not mean safe.
+- With AI on, messages and screenshots are sent to Google, and explanations go to Google's voice service. Don't paste personal details.
 
-## Put it online
-Push these files to GitHub, deploy `app.py` on Streamlit Community Cloud, and add `GEMINI_API_KEY = "your-key"` in the app secrets. Anyone with the link uses up your quota.
+## Credits
+Built with AI help.
+
+**Lost money to a scam in India? Call 1930 or visit cybercrime.gov.in.**
